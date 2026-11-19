@@ -1,0 +1,8 @@
+[Unit]
+Description=Context daily collection in OpenCode (Berlin time)
+[Timer]
+OnCalendar=*-*-* 11:30:00 Europe/Berlin
+Persistent=true
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,5 @@
+# Install CPU torch first from https://download.pytorch.org/whl/cpu
+# Keep the inference environment separate from retrieval and memory workers.
+torch==2.14.1+cpu
+sentence-transformers==5.7.0
+transformers==5.20.2

@@ -1,0 +1,12 @@
+{
+  "ai_session_export": {
+    "repository": "https://github.com/grapeot/ai_session_export.git",
+    "commit": "6cc14154b35db2d916832b52e3481e65d8763d7c",
+    "python_dependencies": "standard library only"
+  },
+  "opencode": {
+    "package": "opencode-ai",
+    "version": "1.19.3",
+    "installed_platform_package": "opencode-linux-x64"
+  }
+}

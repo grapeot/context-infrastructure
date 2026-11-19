@@ -1,0 +1,9 @@
+[Unit]
+Description=Context collection and OpenCode review
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=%h/context-infrastructure
+ExecStart=%h/context-infrastructure/.venv/bin/python -m tools.chat_context.opencode_context
+TimeoutStartSec=infinity

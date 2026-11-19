@@ -6,3 +6,20 @@ tmp/
 .venv/
 __pycache__/
 .pytest_cache/
+
+# Private conversation source data, immutable archives, and extracted memories
+/contexts/ai_sessions/
+/contexts/memory/chat_context/
+/tools/chat_context/vendor/
+
+/tools/agent_operations/vendor/
+
+/contexts/memory/OBSERVATIONS.md
+
+# Private memory stays local, including future memory subdirectories
+/contexts/memory/
+
+# Upstream semantic retrieval component; private cache lives under contexts/memory/
+/tools/semantic_retrieval/vendor/
+/tools/semantic_retrieval/.model-venv/
+/.knowledge_cache/

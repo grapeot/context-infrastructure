@@ -3,3 +3,7 @@ openai>=1.0.0
 pytest>=8.0.0
 python-dotenv>=1.0.0
 requests>=2.31.0
+numpy>=1.26.0
+PyYAML>=6.0.0
+tqdm>=4.66.0
+google-analytics-data>=0.18.0

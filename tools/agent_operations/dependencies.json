@@ -1,0 +1,10 @@
+{
+  "opencode_skill": {
+    "repository": "https://github.com/grapeot/opencode_skill",
+    "commit": "ede9107e365e495e35f7f675628371ad1b45427c"
+  },
+  "process-launcher": {
+    "repository": "https://github.com/grapeot/process-launcher",
+    "commit": "077de64edc72836f7645edd34a61b38f10f6ad91"
+  }
+}
