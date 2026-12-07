@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,30 @@ class BackgroundTests(unittest.TestCase):
     def tearDown(self):
         for x in reversed(self.patches): x.stop()
         self.temp.cleanup()
+
+    def test_codex_exclusion_keeps_session_out_of_both_archive_paths(self):
+        excluded = '11111111-1111-1111-1111-111111111111'
+        included = '22222222-2222-2222-2222-222222222222'
+        roots = [self.root / name for name in ('sessions', 'archived_sessions')]
+        for root, sid in zip(roots, (excluded, included)):
+            root.mkdir()
+            (root / f'rollout-2026-01-01T10-00-00-{sid}.jsonl').write_text('{}\n')
+        b.STATE.mkdir()
+        (b.STATE / 'codex-exclusions.json').write_text(json.dumps({'session_ids': [excluded]}))
+
+        def verify_export_scope(command, **kwargs):
+            visible = list(Path(command[-1]).rglob('rollout-*.jsonl'))
+            self.assertEqual(len(visible), 1)
+            self.assertTrue(visible[0].is_symlink())
+            self.assertIn(included, visible[0].name)
+            return SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
+
+        with patch.object(b.subprocess, 'run', side_effect=verify_export_scope), \
+             patch.object(p, 'codex', return_value=({'session_id': included, 'messages': []}, b'')) as parse, \
+             patch.object(p, 'archive_records', return_value=[{'normalized': 'archive/item.json', 'version': '1'}]):
+            report = b.sync_codex(roots)
+        parse.assert_called_once_with(next(roots[1].glob('*.jsonl')))
+        self.assertEqual((report['excluded'], report['scanned'], report['changed']), (1, 1, 1))
 
     def test_discovery_merge_requeues_updated_chat_without_claiming_global_coverage(self):
         b.discover([dict(id='id-1', kind='chatgpt', title='一', updatedAt=1)])

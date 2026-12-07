@@ -56,7 +56,7 @@ if __name__ == '__main__':
     a=argparse.ArgumentParser()
     a.add_argument('action', choices=['refresh','search'])
     a.add_argument('query', nargs='?')
-    a.add_argument('--source', choices=['chatgpt','codex','apple_notes'])
+    a.add_argument('--source', choices=['chatgpt','codex','apple_notes','opencode'])
     a.add_argument('--limit',type=int,default=10)
     args=a.parse_args()
     print(json.dumps(refresh() if args.action=='refresh' else search(args.query,args.source,args.limit),ensure_ascii=False,indent=2))

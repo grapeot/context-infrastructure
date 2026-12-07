@@ -23,6 +23,7 @@ from opencode_skill.jobs import submit_job, submit_dry_run
 STATE = p.MEMORY / 'agentic'
 CANONICAL = p.ROOT / 'contexts/memory/OBSERVATIONS.md'
 MODEL = 'openai/gpt-6.1-sol'
+OBSERVER_MODEL = 'openai/gpt-6.2-sol'
 
 
 def write(path, data):
@@ -189,11 +190,12 @@ def run(stage, date=None):
             (folder / 'prompt.txt').write_text(prompt)
             from tools.agent_operations.recovered_evidence import pin_snapshot
             recovery_scope = pin_snapshot(folder) if stage == 'history' else None
+            model = OBSERVER_MODEL if stage == 'observer' else MODEL
             result = submit_job(c, title=f'Context agentic {stage} {date}', prompt=prompt,
-                                model=MODEL, agent='context_native_reflector' if stage == 'reflector' else 'context_native_observer',
+                                model=model, agent='context_native_reflector' if stage == 'reflector' else 'context_native_observer',
                                 wait=False, delete_session=False, send_timeout=15)
             record = {'stage': stage, 'date': date, 'session_id': result.session_id,
-                      'model': MODEL, 'folder': str(folder), 'status': 'submitted',
+                      'model': model, 'folder': str(folder), 'status': 'submitted',
                       'selected': selected, 'before': before, 'submitted_at': b.now(), 'trigger': trigger}
             if stage == 'history':
                 record['processing_profile'] = 'user-context-on-demand-v2'
@@ -344,7 +346,7 @@ def main():
     args = parser.parse_args()
     if args.stage == 'dry-run':
         from dataclasses import asdict
-        result = asdict(submit_dry_run(client(), title='native-memory', model=MODEL,
+        result = asdict(submit_dry_run(client(), title='native-memory', model=OBSERVER_MODEL,
                                       agent='context_native_observer', send_timeout=120))
     elif args.stage == 'status':
         result = {path.name: json.loads(path.read_text()) for path in STATE.glob('*status.json')}

@@ -6,8 +6,10 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import tempfile
 import time
 
 from . import pipeline as p
@@ -42,6 +44,42 @@ def state_read(name, default):
     return p.read(path) if path.exists() else default
 
 
+def codex_exclusion_ids():
+    ids = state_read('codex-exclusions.json', {}).get('session_ids', [])
+    if not isinstance(ids, list) or any(
+        not isinstance(sid, str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', sid)
+        for sid in ids
+    ):
+        raise ValueError('Invalid Codex session exclusion list')
+    return set(ids)
+
+
+def partition_codex_files(files, excluded_ids):
+    included, excluded = [], []
+    for file in files:
+        target = excluded if file.stem[-36:] in excluded_ids else included
+        target.append(file)
+    return included, excluded
+
+
+def export_codex_files(output, roots, files, exclusions_configured):
+    command = [sys.executable, str(VENDOR / 'export_sessions.py'), '--source', 'codex',
+               '--base-dir', str(output), '--state-file', str(output / 'export_state.json')]
+    if not exclusions_configured:
+        for root in roots:
+            command += ['--codex-dir', str(root)]
+        return subprocess.run(command, cwd=VENDOR, capture_output=True, timeout=900)
+    # Give the upstream exporter only approved paths, without changing its code
+    # or copying the private source files.
+    with tempfile.TemporaryDirectory(dir=STATE, prefix='codex-export-') as scratch:
+        for index, file in enumerate(files):
+            slot = Path(scratch) / str(index)
+            slot.mkdir()
+            (slot / file.name).symlink_to(file.absolute())
+        return subprocess.run(command + ['--codex-dir', scratch], cwd=VENDOR,
+                              capture_output=True, timeout=900)
+
+
 def sync_codex(roots=None):
     roots = roots or [Path.home() / '.codex/sessions', Path.home() / '.codex/archived_sessions']
     missing = [str(r) for r in roots if not r.is_dir()]
@@ -49,6 +87,8 @@ def sync_codex(roots=None):
                    key=lambda f: (f.stat().st_mtime_ns, str(f)))
     if not files:
         raise ValueError('No Codex rollout sources found')
+    excluded_ids = codex_exclusion_ids()
+    files, excluded = partition_codex_files(files, excluded_ids)
     checkpoint = state_read('codex.json', {'files': {}})
     errors = []
     saved = []
@@ -57,11 +97,7 @@ def sync_codex(roots=None):
     # Run the repo's existing exporter alongside immutable source snapshots.
     output = p.ARCHIVE / 'upstream'
     output.mkdir(parents=True, exist_ok=True)
-    command = [sys.executable, str(VENDOR / 'export_sessions.py'), '--source', 'codex',
-               '--base-dir', str(output), '--state-file', str(output / 'export_state.json')]
-    for root in roots:
-        command += ['--codex-dir', str(root)]
-    completed = subprocess.run(command, cwd=VENDOR, capture_output=True, timeout=900)
+    completed = export_codex_files(output, roots, files, bool(excluded_ids))
     p.write(STATE / 'exporter-last.log', completed.stdout + completed.stderr)
     if completed.returncode:
         errors.append({'stage': 'upstream_exporter', 'exit_code': completed.returncode})
@@ -81,7 +117,8 @@ def sync_codex(roots=None):
             saved.append(entry)
         except (ValueError, OSError, KeyError) as exc:
             errors.append({'file': str(file), 'error': str(exc), 'type': type(exc).__name__})
-    checkpoint.update(last_run=now(), scanned=len(files), changed=len(saved), unchanged=unchanged, raw_only=raw_only,
+    checkpoint.update(last_run=now(), scanned=len(files), excluded=len(excluded),
+                      changed=len(saved), unchanged=unchanged, raw_only=raw_only,
                       errors=errors, absent_roots=missing)
     p.write(STATE / 'codex.json', p.encode(checkpoint))
     report = {k: v for k, v in checkpoint.items() if k != 'files'}

@@ -208,7 +208,7 @@ def mirror(source, destination, relative=Path(), protected=frozenset()):
 
 
 def archive_names(source):
-    raw_name = {'chatgpt': 'raw.json', 'codex': 'raw.jsonl', 'apple_notes': 'raw.md'}[source]
+    raw_name = {'chatgpt': 'raw.json', 'codex': 'raw.jsonl', 'opencode': 'raw.jsonl', 'apple_notes': 'raw.md'}[source]
     return ('normalized.json', raw_name, 'transcript.md')
 
 

@@ -16,7 +16,7 @@ from tools.agent_operations import runner
 
 def judge(mail):
     client = runner.client()
-    provider, model = runner.MODEL.split("/", 1)
+    provider, model = runner.OBSERVER_MODEL.split("/", 1)
     assert provider == "openai"
     with tempfile.TemporaryDirectory() as directory:
         def post(route, payload, timeout):
