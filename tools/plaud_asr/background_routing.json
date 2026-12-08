@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "plaud-background-v1",
+  "task": "asr",
+  "local_only": true,
+  "language_evidence": {
+    "mandarin_min_windows": 2,
+    "mandarin_min_score": 0.85,
+    "mandarin_min_margin": 0.25
+  },
+  "modes": {
+    "background": {
+      "accepted_language_evidence": ["zh", "unknown"],
+      "candidates": ["whisper-medium"],
+      "language_routes": {
+        "zh": ["sensevoice-small", "whisper-medium"]
+      },
+      "eligible_statuses": ["admitted"],
+      "min_available_mib": 3072
+    }
+  }
+}

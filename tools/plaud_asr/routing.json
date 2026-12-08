@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "plaud-manual-v1",
+  "task": "asr",
+  "local_only": true,
+  "modes": {
+    "manual": {
+      "candidates": ["whisper-medium"],
+      "eligible_statuses": ["verified_manual", "admitted"],
+      "min_available_mib": 3072,
+      "max_audio_seconds": 300,
+      "timeout_seconds": 900,
+      "parameters": {
+        "cpu_threads": 2,
+        "beam_size": 5,
+        "temperature": 0.0,
+        "vad_filter": true,
+        "word_timestamps": false
+      }
+    }
+  }
+}

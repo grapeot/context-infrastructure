@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "models": {
+    "whisper-medium": {
+      "name": "Whisper medium",
+      "developer": "OpenAI",
+      "license": "MIT (upstream Whisper weights)",
+      "repository": "Systran/faster-whisper-medium",
+      "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+      "tasks": ["asr"],
+      "languages": ["multilingual"],
+      "format": "CTranslate2",
+      "adapter": "faster-whisper",
+      "device": "cpu",
+      "compute_type": "int8",
+      "timestamp_granularity": "segment",
+      "runtime_versions": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.2",
+        "av": "19.0.2",
+        "onnxruntime": "1.32.0",
+        "numpy": "2.5.5"
+      },
+      "files_sha256": {
+        "config.json": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807",
+        "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+        "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+        "model.bin": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae"
+      },
+      "accuracy": "untested_with_human_reference",
+      "evaluation_reference": "../../docs/architecture/ADR-001-local-model-routing.md"
+    },
+    "whisper-tiny": {
+      "name": "Whisper tiny (multilingual)",
+      "repository": "Systran/faster-whisper-tiny",
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "tasks": ["lid"],
+      "format": "CTranslate2",
+      "adapter": "faster-whisper-lid",
+      "device": "cpu",
+      "compute_type": "int8",
+      "role": "evaluation_only",
+      "files_sha256": {
+        "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+        "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+        "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+        "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+      }
+    },
+    "parakeet-tdt-0.6b-v3": {
+      "name": "Parakeet TDT 0.6B V3",
+      "developer": "NVIDIA",
+      "license": "CC-BY-4.0 (NVIDIA model)",
+      "repository": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+      "revision": "ed5d745623472f97cfc2e6c2916ee248798fc5a8",
+      "tasks": ["asr"],
+      "languages": ["en", "de"],
+      "format": "ONNX",
+      "adapter": "sherpa-onnx-nemo",
+      "device": "cpu",
+      "compute_type": "int8",
+      "timestamp_granularity": "vad_slice",
+      "role": "evaluation_only",
+      "files_sha256": {
+        "tokens.txt": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+        "decoder.int8.onnx": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+        "encoder.int8.onnx": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479",
+        "joiner.int8.onnx": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+      }
+    },
+    "sensevoice-small": {
+      "name": "SenseVoice Small",
+      "developer": "FunAudioLLM",
+      "license": "See FunASR model license (SenseVoiceSmall)",
+      "repository": "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+      "revision": "2365baeacb507f821a0c8120fcee3d484dba7a07",
+      "tasks": ["asr"],
+      "languages": ["zh", "yue", "en", "ja", "ko"],
+      "format": "ONNX",
+      "adapter": "sherpa-onnx-sensevoice",
+      "device": "cpu",
+      "compute_type": "int8",
+      "timestamp_granularity": "vad_slice",
+      "role": "evaluation_only",
+      "files_sha256": {
+        "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+        "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+      }
+    },
+    "qwen3-asr-0.6b": {
+      "name": "Qwen3-ASR 0.6B",
+      "developer": "Qwen",
+      "license": "Apache-2.0 (base checkpoint)",
+      "repository": "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+      "revision": "68818b2313fe77bd06f6a7c5068ff3ef59d02b8a",
+      "tasks": ["asr"],
+      "languages": ["zh", "de", "en", "multilingual"],
+      "format": "ONNX",
+      "adapter": "sherpa-onnx-qwen3-asr",
+      "device": "cpu",
+      "compute_type": "int8",
+      "timestamp_granularity": "vad_slice",
+      "role": "evaluation_only",
+      "files_sha256": {
+        "conv_frontend.onnx": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e",
+        "encoder.int8.onnx": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9",
+        "decoder.int8.onnx": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771",
+        "tokenizer/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "tokenizer/tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+        "tokenizer/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "qwen3-asr-1.7b": {
+      "name": "Qwen3-ASR 1.7B (third-party mixed-precision conversion)",
+      "developer": "Qwen; conversion by solavr",
+      "license": "Apache-2.0 (base checkpoint and export)",
+      "repository": "solavr/sherpa-onnx-qwen3-asr-1.7B-int8",
+      "revision": "455608654fe097e55cc9ecac65fd83e53d2347c1",
+      "tasks": ["asr"],
+      "languages": ["zh", "de", "en", "multilingual"],
+      "format": "ONNX with external weights",
+      "adapter": "sherpa-onnx-qwen3-asr",
+      "device": "cpu",
+      "compute_type": "mixed-int8-fp32",
+      "timestamp_granularity": "vad_slice",
+      "role": "evaluation_only",
+      "files_sha256": {
+        "conv_frontend.onnx": "04e7cf82516a445c3dfb7d9662ca3231afb8220c14116c7cec83aedb0f3a8fd7",
+        "encoder.int8.onnx": "d4a47f8aef45649486db25a12880e50a4844fe107f4f59adfee79170875c0b7f",
+        "decoder.int8.onnx": "5873c56e5431830065bbc7814fe64e65608cb83c60cd346b0649524d0731db37",
+        "decoder.int8.onnx.data": "92bdbc584e1bc4657cdb4de4cad10f336082a754a0e9ce52acab2f9050a88b20",
+        "tokenizer/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "tokenizer/tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+        "tokenizer/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  }
+}

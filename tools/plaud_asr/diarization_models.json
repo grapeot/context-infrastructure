@@ -1,0 +1,16 @@
+{
+  "segmentation": {
+    "repository": "csukuangfj/sherpa-onnx-pyannote-segmentation-3-0",
+    "revision": "9403a6902bb58e3d5ae8c7e77c3422de279db2e0",
+    "filename": "model.onnx",
+    "size": 5992913,
+    "sha256": "220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079"
+  },
+  "embedding": {
+    "repository": "csukuangfj/speaker-embedding-models",
+    "revision": "7829dca2f727a909e19d85983779c16db91a8f98",
+    "filename": "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+    "size": 28281165,
+    "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"
+  }
+}
