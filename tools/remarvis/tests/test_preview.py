@@ -46,6 +46,6 @@ def test_preview_classifies_moves_conflicts_and_leaves_files_unmoved(tmp_path):
 
 
 def test_admitted_rejects_escape_and_absolute_paths(tmp_path):
-    for bad in ["../outside.md", "/abs/file.md", r"\abs\file.md", str(tmp_path / "abs.md"), ""]:
+    for bad in ["../outside.md", r"..\outside.md", "/abs/file.md", r"\abs\file.md", r"C:\abs\file.md", str(tmp_path / "abs.md"), ""]:
         with pytest.raises(ValueError):
             admitted(tmp_path, bad)

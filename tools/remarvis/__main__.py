@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
 
 from .index import audit_index, index_directory, search_index
@@ -12,6 +12,11 @@ DEFAULT_WORKSPACE = Path(__file__).resolve().parents[2]
 
 
 def admitted(root, value):
+    if not isinstance(value, str) or not value or value.startswith(("/", "\\")):
+        raise ValueError(f"Expected a relative path: {value}")
+    win = PureWindowsPath(value)
+    if win.is_absolute() or win.anchor or win.drive or ".." in win.parts:
+        raise ValueError(f"Expected a relative path: {value}")
     relative = Path(value)
     if relative.is_absolute() or relative.anchor or not relative.parts or ".." in relative.parts:
         raise ValueError(f"Expected a relative path: {value}")
